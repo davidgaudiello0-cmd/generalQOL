@@ -1,16 +1,14 @@
 on: [push]
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: geode-sdk/build-geode-mod@main
         id: build
         with:
-          sdk: latest
-          build-args: -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl
+          platform: win
       - uses: actions/upload-artifact@v4
         with:
           name: generalQOL
           path: ${{ steps.build.outputs.build-output }}
-
