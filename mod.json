@@ -1,0 +1,22 @@
+{
+	"geode": "5.0.0",
+	"gd": {
+		"win": "2.2081",
+		"android": "2.2081",
+		"mac": "2.2081",
+		"ios": "2.2081"
+	},
+	"id": "dav17000.general-qol",
+	"name": "generalQOL",
+	"version": "1.0.0",
+	"developer": "Dav17000",
+	"description": "A growing collection of small Quality-of-Life improvements for Geometry Dash.",
+	"settings": {
+		"clickable-main-dots": {
+			"type": "bool",
+			"name": "Clickable Main Level Dots",
+			"description": "Allows clicking the bottom page indicator dots on the main level select screen to jump directly to that page.",
+			"default": true
+		}
+	}
+}
