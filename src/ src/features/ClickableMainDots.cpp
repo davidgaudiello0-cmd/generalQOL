@@ -15,7 +15,6 @@ class $modify(QOLClickableDotsLayer, LevelSelectLayer) {
             return true;
         }
 
-        // Wait one frame so BoomScrollLayer and node-ids finish positioning all dots
         Loader::get()->queueInMainThread([this]() {
             if (!m_scrollLayer || !m_scrollLayer->m_dots) return;
 
@@ -31,20 +30,27 @@ class $modify(QOLClickableDotsLayer, LevelSelectLayer) {
                     continue;
                 }
 
-                // Create an invisible hit-box sprite slightly larger than the dot for easy clicking
                 auto hitSprite = CCSprite::create();
                 hitSprite->setContentSize({20.f, 20.f});
 
                 auto btn = CCMenuItemExt::createSpriteExtra(
                     hitSprite,
                     [this, index](CCMenuItemSpriteExtra*) {
-                        if (m_scrollLayer) {
-                            m_scrollLayer->moveToPage(index);
-                        }
+                        if (!m_scrollLayer || !m_scrollLayer->m_extendedLayer) return;
+
+                        // Stop any active slide animation so it never overshoots
+                        m_scrollLayer->m_extendedLayer->stopAllActions();
+
+                        float pageWidth = CCDirector::sharedDirector()->getWinSize().width;
+                        CCPoint targetPos = {-index * pageWidth, m_scrollLayer->m_extendedLayer->getPositionY()};
+
+                        m_scrollLayer->m_page = index;
+                        m_scrollLayer->m_extendedLayer->setPosition(targetPos);
+                        m_scrollLayer->selectPage(index);
+                        this->scrollLayerMoved(targetPos);
                     }
                 );
 
-                // Match the exact screen position of the original dot
                 auto worldPos = dot->convertToWorldSpaceAR({0.f, 0.f});
                 btn->setPosition(menu->convertToNodeSpace(worldPos));
                 btn->setID(fmt::format("main-dot-btn-{}", index));
