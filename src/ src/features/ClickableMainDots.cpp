@@ -15,7 +15,7 @@ class $modify(QOLClickableDotsLayer, LevelSelectLayer) {
             return true;
         }
 
-        Loader::get()->queueInMainThread([this]() {
+        Loader::get()->queueInMainThread([this, page]() {
             if (!m_scrollLayer || !m_scrollLayer->m_dots) return;
 
             auto menu = CCMenu::create();
@@ -36,18 +36,10 @@ class $modify(QOLClickableDotsLayer, LevelSelectLayer) {
                 auto btn = CCMenuItemExt::createSpriteExtra(
                     hitSprite,
                     [this, index](CCMenuItemSpriteExtra*) {
-                        if (!m_scrollLayer || !m_scrollLayer->m_extendedLayer) return;
+                        if (!m_scrollLayer || m_scrollLayer->m_page == index) return;
 
-                        // Stop any active slide animation so it never overshoots
-                        m_scrollLayer->m_extendedLayer->stopAllActions();
-
-                        float pageWidth = CCDirector::sharedDirector()->getWinSize().width;
-                        CCPoint targetPos = {-index * pageWidth, m_scrollLayer->m_extendedLayer->getPositionY()};
-
-                        m_scrollLayer->m_page = index;
-                        m_scrollLayer->m_extendedLayer->setPosition(targetPos);
-                        m_scrollLayer->selectPage(index);
-                        this->scrollLayerMoved(targetPos);
+                        // Open LevelSelectLayer directly on the clicked page so UI, colors, and card load cleanly
+                        CCDirector::sharedDirector()->replaceScene(LevelSelectLayer::scene(index));
                     }
                 );
 
