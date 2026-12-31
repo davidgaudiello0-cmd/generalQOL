@@ -17,6 +17,12 @@
 			"name": "Clickable Main Dots",
 			"description": "Click the page dots on the main level select screen to jump directly to any level.",
 			"default": true
+		},
+		"google-scrollbar": {
+			"type": "bool",
+			"name": "Google-Style Scrollbar",
+			"description": "Adds a slim, pill-shaped scrollbar beside scrollable lists and menus.",
+			"default": true
 		}
 	}
 }
